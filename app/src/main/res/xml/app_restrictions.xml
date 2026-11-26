@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<restrictions xmlns:android="http://schemas.android.com/apk/res/android">
+    <restriction
+        android:key="school_managed_exam_enabled"
+        android:title="@string/mdm_exam_enabled_title"
+        android:description="@string/mdm_exam_enabled_desc"
+        android:restrictionType="bool"
+        android:defaultValue="false" />
+    <restriction
+        android:key="school_exam_duration_minutes"
+        android:title="@string/mdm_exam_duration_title"
+        android:description="@string/mdm_exam_duration_desc"
+        android:restrictionType="integer"
+        android:defaultValue="60" />
+    <restriction
+        android:key="school_allow_advanced_mode"
+        android:title="@string/mdm_allow_advanced_title"
+        android:description="@string/mdm_allow_advanced_desc"
+        android:restrictionType="bool"
+        android:defaultValue="false" />
+    <restriction
+        android:key="school_allow_formulas"
+        android:title="@string/mdm_allow_formulas_title"
+        android:description="@string/mdm_allow_formulas_desc"
+        android:restrictionType="bool"
+        android:defaultValue="false" />
+    <restriction
+        android:key="school_allow_graphs"
+        android:title="@string/mdm_allow_graphs_title"
+        android:description="@string/mdm_allow_graphs_desc"
+        android:restrictionType="bool"
+        android:defaultValue="false" />
+    <restriction
+        android:key="school_allow_steps"
+        android:title="@string/mdm_allow_steps_title"
+        android:description="@string/mdm_allow_steps_desc"
+        android:restrictionType="bool"
+        android:defaultValue="false" />
+</restrictions>

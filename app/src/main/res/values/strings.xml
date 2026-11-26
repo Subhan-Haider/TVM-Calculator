@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">TVM Calculator</string>
+    <string name="app_tagline">Precision Time Value of Money Calculator</string>
+    <string name="nav_basic">Basic</string>
+    <string name="nav_advanced">Advanced</string>
+    <string name="nav_exam">Exam</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+    <string name="action_compute">COMPUTE</string>
+    <string name="action_clear_field">CLR</string>
+    <string name="action_clear_tvm">CLR TVM</string>
+    <string name="device_admin_label">TVM Calculator Exam Controller</string>
+    <string name="device_admin_description">Supports authorized Android Enterprise Lock Task Mode on school-managed devices during proctored TVM exams.</string>
+    <string name="mdm_exam_enabled_title">Enable Managed Exam Policy</string>
+    <string name="mdm_exam_enabled_desc">Applies school-managed exam restrictions via Android Enterprise.</string>
+    <string name="mdm_exam_duration_title">Default Exam Duration (Minutes)</string>
+    <string name="mdm_exam_duration_desc">Time limit for school-managed exam sessions.</string>
+    <string name="mdm_allow_advanced_title">Allow Advanced TVM Mode</string>
+    <string name="mdm_allow_advanced_desc">Permits access to advanced TVM modules during managed exams.</string>
+    <string name="mdm_allow_formulas_title">Allow Formula Explanations</string>
+    <string name="mdm_allow_formulas_desc">Permits viewing mathematical formulas during managed exams.</string>
+    <string name="mdm_allow_graphs_title">Allow Charts and Timelines</string>
+    <string name="mdm_allow_graphs_desc">Permits viewing TVM charts and timelines during managed exams.</string>
+    <string name="mdm_allow_steps_title">Allow Step-by-Step Solutions</string>
+    <string name="mdm_allow_steps_desc">Permits viewing worked step-by-step derivations during managed exams.</string>
+</resources>

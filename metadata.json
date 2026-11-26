@@ -1,0 +1,5 @@
+{
+  "name": "TVM Calculator",
+  "description": "Offline Time Value of Money financial calculator with Basic Mode, Advanced TVM Mode, and Teacher-Controlled Exam Mode.",
+  "requestFramePermissions": []
+}

@@ -931,19 +931,35 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         postSnackbar(message)
     }
 
-    fun onActivityResumed() {
+    fun rePinExam(activity: Activity) {
+        val exam = activeExamSession.value ?: return
+        if (!exam.isActive) return
+        securityManager.activateExamProtection(activity, exam.config.protectionMode)
+        _protectionState.value = securityManager.getCurrentLockTaskState(true)
+    }
+
+    fun onActivityResumed(activity: Activity? = null) {
         _mdmPolicy.value = securityManager.inspectMdmPolicy()
         viewModelScope.launch {
             val exam = repository.activeExamSession.first()
             if (exam != null && exam.isActive) {
                 val remainingMs = (exam.endTimeEpochMs - System.currentTimeMillis()).coerceAtLeast(0L)
                 _examRemainingSeconds.value = (remainingMs + 999L) / 1000L
-                _protectionState.value = securityManager.getCurrentLockTaskState(true)
+                val state = securityManager.getCurrentLockTaskState(true)
+                _protectionState.value = state
+                if (state == VerifiedProtectionState.APP_ONLY_RESTRICTED && activity != null) {
+                    securityManager.activateExamProtection(activity, exam.config.protectionMode)
+                    _protectionState.value = securityManager.getCurrentLockTaskState(true)
+                }
             } else {
                 _examRemainingSeconds.value = 0L
                 _protectionState.value = VerifiedProtectionState.INACTIVE
             }
         }
+    }
+
+    fun onWindowFocusGained(activity: Activity) {
+        onActivityResumed(activity)
     }
 
     fun onActivityPaused() {

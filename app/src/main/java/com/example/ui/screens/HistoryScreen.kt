@@ -233,7 +233,7 @@ fun HistoryScreen(
                 Spacer(Modifier.height(10.dp))
                 Text("No saved calculations yet", style = MaterialTheme.typography.titleMedium)
                 Text(
-                    text = "Compute any TVM problem outside Exam Mode to save it locally here.",
+                    text = "Compute any TVM Calculatorblem outside Exam Mode to save it locally here.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

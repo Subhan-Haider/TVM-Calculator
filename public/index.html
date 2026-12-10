@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TVM Pro — Google Play Store Screenshot Designer</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+    
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+    
+    .phone-bezel {
+      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6), 0 0 0 10px #18181b, 0 0 0 12px #27272a;
+      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.65), 0 0 0 10px #18181b, 0 0 0 12px #27272a;
+      border-radius: 40px;
+    }
+    .punch-hole {
+      width: 14px;
+      height: 14px;
+      background: #09090b;
+      border-radius: 50%;
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      box-shadow: inset 0 0 2px rgba(255,255,255,0.2);
+      box-shadow: inset 0 0 2px rgba(255,255,255,0.25);
+    }
+    .speaker-grille {
+      width: 48px;
+      height: 3px;
+      background: #27272a;
+      border-radius: 3px;
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+    }
+    .dropzone-active {
+      outline: 3px dashed #14b8a6 !important;
+      outline-offset: -4px;
+    }
+  </style>
+</head>
+<body class="bg-[#0b0f17] text-slate-100 min-h-screen p-4 sm:p-8">
+
+  <div class="max-w-[1700px] mx-auto space-y-8">
+  <div class="max-w-[1700px] mx-auto space-y-6">
+    
+    <!-- Top Action Bar -->
+    <header class="bg-slate-900/90 border border-slate-800 backdrop-blur rounded-2xl p-6 flex flex-col xl:flex-row justify-between items-start xl:items-center gap-6 shadow-2xl">
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <span class="px-2.5 py-0.5 rounded text-xs font-bold tracking-wide uppercase bg-teal-500/10 text-teal-400 border border-teal-500/20">Google Play Store Generator</span>
+          <span class="px-2.5 py-0.5 rounded text-xs font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20">1080 × 1920 px (9:16)</span>
+          <span class="px-2.5 py-0.5 rounded text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">5 App Screens Loaded</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">TVM Pro — Screenshot Showcase Designer</h1>
+        <p class="text-sm text-slate-400 mt-1">Design, customize, and export professional Play Store promotional screenshots using your real app captures.</p>
+        <p class="text-sm text-slate-400 mt-1">Design, frame, and export professional Play Store screenshots with your real app screens.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <!-- Multi-file / Folder Quick Loader -->
+        <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs shadow-lg transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          <span>📁 Select Screenshots (1–5)</span>
+          <input type="file" id="batchFileInput" multiple accept="image/*" class="hidden" onchange="handleBatchFiles(this.files)">
+        </label>
+
+        <!-- Palette Selector -->
+        <div class="bg-slate-950 p-1 rounded-xl border border-slate-800 flex items-center text-xs">
+          <span class="text-slate-400 px-3 font-semibold">Style:</span>
+          <button onclick="setPalette('fintech')" id="btn-fintech" class="px-3.5 py-2 rounded-lg bg-teal-600 text-white font-bold transition shadow">Fintech & Math</button>
+          <button onclick="setPalette('vibrant')" id="btn-vibrant" class="px-3.5 py-2 rounded-lg text-slate-400 hover:text-white font-medium transition">Vibrant Material</button>
+          <button onclick="setPalette('dark')" id="btn-dark" class="px-3.5 py-2 rounded-lg text-slate-400 hover:text-white font-medium transition">AMOLED Dark</button>
+          <button onclick="setPalette('fintech')" id="btn-fintech" class="px-3 py-1.5 rounded-lg bg-teal-600 text-white font-bold transition shadow">Fintech & Math</button>
+          <button onclick="setPalette('vibrant')" id="btn-vibrant" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white font-medium transition">Vibrant Material</button>
+          <button onclick="setPalette('dark')" id="btn-dark" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white font-medium transition">AMOLED Dark</button>
+        </div>
+
+        <!-- Master Export Button -->
+        <button onclick="downloadAllScreenshots()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-400 hover:to-emerald-500 text-white font-bold text-sm shadow-lg shadow-teal-500/20 transition flex items-center gap-2">
+        <button onclick="downloadAllScreenshots()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-400 hover:to-emerald-500 text-white font-bold text-xs shadow-lg shadow-teal-500/20 transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Export All 5 (1080×1920)
+        </button>
+      </div>
+    </header>
+
+    <!-- Quick Tip Banner -->
+    <div class="bg-slate-900/60 border border-slate-800/80 rounded-xl px-4 py-3 flex items-center justify-between text-xs text-slate-300">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+        <span><strong>Tip:</strong> If screenshots don't show automatically, click <strong>"📁 Select Screenshots"</strong> above or <strong>"📷 Choose File"</strong> on any card to select the image directly! You can also drag & drop images onto the phones.</span>
+      </div>
+    </div>
+
+    <!-- Screenshot Cards Grid (5 Screens) -->
+    <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+
+      <!-- Slide 1: Basic TVM Mode (screenshots/2.png) -->
+      <div class="flex flex-col gap-3">
+        <div id="card-1" class="rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 relative overflow-hidden shadow-2xl h-[680px] bg-gradient-to-b from-[#0F2C4D] to-[#081729] border border-blue-800/40">
+          <div class="text-center pt-2 z-10">
+            <span class="text-[11px] tracking-widest uppercase font-bold text-teal-400 mb-1.5 inline-block">01 • Core Math</span>
+            <h2 id="title-1" class="text-xl font-extrabold text-white leading-tight">Instant TVM Math</h2>
+            <p id="sub-1" class="text-xs text-slate-200 mt-1.5 font-medium px-2">Solve PV, PMT, FV, Rate or Periods in one tap</p>
+          </div>
+
+          <!-- Phone Bezel holding screenshots/2.png -->
+          <div class="relative w-full max-w-[240px] mx-auto mt-auto translate-y-6">
+          <!-- Phone Bezel -->
+          <div class="relative w-full max-w-[240px] mx-auto mt-auto translate-y-6" ondragover="handleDragOver(event)" ondrop="handleDrop(event, 1)">
+            <div class="phone-bezel bg-black overflow-hidden relative aspect-[9/19.5]">
+              <div class="speaker-grille"></div>
+              <div class="punch-hole"></div>
+              <img id="img-1" src="screenshots/2.png" alt="Basic TVM" class="w-full h-full object-cover object-top select-none" crossorigin="anonymous">
+              <!-- Placeholder when empty -->
+              <div id="empty-1" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-slate-950 text-slate-500 text-xs">
+                <svg class="w-8 h-8 mb-2 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                Click "Choose File" below
+              </div>
+              <img id="img-1" src="screenshots/2.png" alt="Basic TVM" class="w-full h-full object-cover object-top select-none" onerror="handleImgError(1)">
+            </div>
+          </div>
+        </div>
+        
+        <!-- Controls & Single Download -->
+        <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800 text-xs space-y-2">
+          <div class="flex justify-between items-center text-slate-400 font-medium">
+            <span>Source: <strong class="text-slate-200 font-mono">2.png (Basic)</strong></span>
+            <button onclick="downloadScreenshot(1)" class="text-teal-400 hover:text-teal-300 font-bold flex items-center gap-1">
+            <label class="cursor-pointer text-teal-400 hover:text-teal-300 font-bold flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+              <span>📷 Choose File</span>
+              <input type="file" accept="image/*" class="hidden" onchange="handleSingleFile(1, this.files[0])">
+            </label>
+            <button onclick="downloadScreenshot(1)" class="text-white hover:text-teal-300 font-bold flex items-center gap-1 bg-slate-800 px-2.5 py-1 rounded-md">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              Download
+            </button>
+          </div>
+          <input type="text" value="Instant TVM Math" oninput="updateText(1, 'title', this.value)" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1 text-slate-200 text-xs focus:border-teal-500 focus:outline-none" placeholder="Headline">
+          <input type="text" value="Solve PV, PMT, FV, Rate or Periods in one tap" oninput="updateText(1, 'sub', this.value)" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1 text-slate-400 text-xs focus:border-teal-500 focus:outline-none" placeholder="Subtitle">
+        </div>
+      </div>
+
+      <!-- Slide 2: Advanced TVM Mode (screenshots/3.png) -->
+      <div class="flex flex-col gap-3">
+        <div id="card-2" class="rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 relative overflow-hidden shadow-2xl h-[680px] bg-gradient-to-b from-[#0D7C72] to-[#063C37] border border-teal-700/40">
+          <div class="text-center pt-2 z-10">
+            <span class="text-[11px] tracking-widest uppercase font-bold text-emerald-300 mb-1.5 inline-block">02 • Flexibility</span>
+            <h2 id="title-2" class="text-xl font-extrabold text-white leading-tight">Advanced Compounding</h2>
+            <p id="sub-2" class="text-xs text-emerald-100 mt-1.5 font-medium px-2">Independent payment, rate & compounding frequencies</p>
+          </div>
+
+          <!-- Phone Bezel holding screenshots/3.png -->
+          <div class="relative w-full max-w-[240px] mx-auto mt-auto translate-y-6">
+          <div class="relative w-full max-w-[240px] mx-auto mt-auto translate-y-6" ondragover="handleDragOver(event)" ondrop="handleDrop(event, 2)">
+            <div class="phone-bezel bg-black overflow-hidden relative aspect-[9/19.5]">
+              <div class="speaker-grille"></div>
+              <div class="punch-hole"></div>
+              <img id="img-2" src="screenshots/3.png" alt="Advanced TVM" class="w-full h-full object-cover object-top select-none" crossorigin="anonymous">
+              <div id="empty-2" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-slate-950 text-slate-500 text-xs">
+                <svg class="w-8 h-8 mb-2 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                Click "Choose File" below
+              </div>
+              <img id="img-2" src="screenshots/3.png" alt="Advanced TVM" class="w-full h-full object-cover object-top select-none" onerror="handleImgError(2)">
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800 text-xs space-y-2">
+          <div class="flex justify-between items-center text-slate-400 font-medium">
+            <span>Source: <strong class="text-slate-200 font-mono">3.png (Advanced)</strong></span>
+            <button onclick="downloadScreenshot(2)" class="text-emerald-400 hover:text-emerald-300 font-bold flex items-center gap-1">
+            <label class="cursor-pointer text-emerald-400 hover:text-emerald-300 font-bold flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+              <span>📷 Choose File</span>
+              <input type="file" accept="image/*" class="hidden" onchange="handleSingleFile(2, this.files[0])">
+            </label>
+            <button onclick="downloadScreenshot(2)" class="text-white hover:text-emerald-300 font-bold flex items-center gap-1 bg-slate-800 px-2.5 py-1 rounded-md">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              Download
+            </button>
+          </div>
+          <input type="text" value="Advanced Compounding" oninput="updateText(2, 'title', this.value)" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1 text-slate-200 text-xs focus:border-emerald-500 focus:outline-none" placeholder="Headline">
+          <input type="text" value="Independent payment, rate & compounding frequencies" oninput="updateText(2, 'sub', this.value)" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1 text-slate-400 text-xs focus:border-emerald-500 focus:outline-none" placeholder="Subtitle">
+        </div>
+      </div>
+
+      <!-- Slide 3: Teacher Exam Mode Active (screenshots/1.png) -->
+      <div class="flex flex-col gap-3">
+        <div id="card-3" class="rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 relative overflow-hidden shadow-2xl h-[680px] bg-gradient-to-b from-[#4F46E5] to-[#252077] border border-indigo-700/40">
+          <div class="text-center pt-2 z-10">
+            <span class="text-[11px] tracking-widest uppercase font-bold text-indigo-300 mb-1.5 inline-block">03 • Security</span>
+            <h2 id="title-3" class="text-xl font-extrabold text-white leading-tight">Teacher Exam Mode</h2>
+            <p id="sub-3" class="text-xs text-indigo-100 mt-1.5 font-medium px-2">100% offline lockdown with Screen Pinning security</p>
+          </div>
+
+          <!-- Phone Bezel holding screenshots/1.png -->
+          <div class="relative w-full max-w-[240px] mx-auto mt-auto translate-y-6">
+          <div class="relative w-full max-w-[240px] mx-auto mt-auto translate-y-6" ondragover="handleDragOver(event)" ondrop="handleDrop(event, 3)">
+            <div class="phone-bezel bg-black overflow-hidden relative aspect-[9/19.5]">
+              <div class="speaker-grille"></div>
+              <div class="punch-hole"></div>
+              <img id="img-3" src="screenshots/1.png" alt="Exam Mode Active" class="w-full h-full object-cover object-top select-none" crossorigin="anonymous">
+              <div id="empty-3" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-slate-950 text-slate-500 text-xs">
+                <svg class="w-8 h-8 mb-2 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                Click "Choose File" below
+              </div>
+              <img id="img-3" src="screenshots/1.png" alt="Exam Mode Active" class="w-full h-full object-cover object-top select-none" onerror="handleImgError(3)">
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800 text-xs space-y-2">
+          <div class="flex justify-between items-center text-slate-400 font-medium">
+            <span>Source: <strong class="text-slate-200 font-mono">1.png (Exam Active)</strong></span>
+            <button onclick="downloadScreenshot(3)" class="text-indigo-400 hover:text-indigo-300 font-bold flex items-center gap-1">
+            <label class="cursor-pointer text-indigo-400 hover:text-indigo-300 font-bold flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+              <span>📷 Choose File</span>
+              <input type="file" accept="image/*" class="hidden" onchange="handleSingleFile(3, this.files[0])">
+            </label>
+            <button onclick="downloadScreenshot(3)" class="text-white hover:text-indigo-300 font-bold flex items-center gap-1 bg-slate-800 px-2.5 py-1 rounded-md">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              Download
+            </button>
+          </div>
+          <input type="text" value="Teacher Exam Mode" oninput="updateText(3, 'title', this.value)" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1 text-slate-200 text-xs focus:border-indigo-500 focus:outline-none" placeholder="Headline">
+          <input type="text" value="100% offline lockdown with Screen Pinning security" oninput="updateText(3, 'sub', this.value)" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1 text-slate-400 text-xs focus:border-indigo-500 focus:outline-none" placeholder="Subtitle">
+        </div>
+      </div>
+
+      <!-- Slide 4: Exam Configuration (screenshots/4.png) -->
+      <div class="flex flex-col gap-3">
+        <div id="card-4" class="rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 relative overflow-hidden shadow-2xl h-[680px] bg-gradient-to-b from-[#D97706] to-[#78350F] border border-amber-700/40">
+          <div class="text-center pt-2 z-10">
+            <span class="text-[11px] tracking-widest uppercase font-bold text-amber-300 mb-1.5 inline-block">04 • Admin Control</span>
+            <h2 id="title-4" class="text-xl font-extrabold text-white leading-tight">Custom Exam Rules</h2>
+            <p id="sub-4" class="text-xs text-amber-100 mt-1.5 font-medium px-2">Granular button permissions, duration & teacher PIN</p>
+          </div>
+
+          <!-- Phone Bezel holding screenshots/4.png -->
+          <div class="relative w-full max-w-[240px] mx-auto mt-auto translate-y-6">
+          <div class="relative w-full max-w-[240px] mx-auto mt-auto translate-y-6" ondragover="handleDragOver(event)" ondrop="handleDrop(event, 4)">
+            <div class="phone-bezel bg-black overflow-hidden relative aspect-[9/19.5]">
+              <div class="speaker-grille"></div>
+              <div class="punch-hole"></div>
+              <img id="img-4" src="screenshots/4.png" alt="Exam Setup" class="w-full h-full object-cover object-top select-none" crossorigin="anonymous">
+              <div id="empty-4" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-slate-950 text-slate-500 text-xs">
+                <svg class="w-8 h-8 mb-2 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                Click "Choose File" below
+              </div>
+              <img id="img-4" src="screenshots/4.png" alt="Exam Setup" class="w-full h-full object-cover object-top select-none" onerror="handleImgError(4)">
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800 text-xs space-y-2">
+          <div class="flex justify-between items-center text-slate-400 font-medium">
+            <span>Source: <strong class="text-slate-200 font-mono">4.png (Setup)</strong></span>
+            <button onclick="downloadScreenshot(4)" class="text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1">
+            <label class="cursor-pointer text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+              <span>📷 Choose File</span>
+              <input type="file" accept="image/*" class="hidden" onchange="handleSingleFile(4, this.files[0])">
+            </label>
+            <button onclick="downloadScreenshot(4)" class="text-white hover:text-amber-300 font-bold flex items-center gap-1 bg-slate-800 px-2.5 py-1 rounded-md">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              Download
+            </button>
+          </div>
+          <input type="text" value="Custom Exam Rules" oninput="updateText(4, 'title', this.value)" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1 text-slate-200 text-xs focus:border-amber-500 focus:outline-none" placeholder="Headline">
+          <input type="text" value="Granular button permissions, duration & teacher PIN" oninput="updateText(4, 'sub', this.value)" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1 text-slate-400 text-xs focus:border-amber-500 focus:outline-none" placeholder="Subtitle">
+        </div>
+      </div>
+
+      <!-- Slide 5: Settings & Customization (screenshots/5.png) -->
+      <div class="flex flex-col gap-3">
+        <div id="card-5" class="rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 relative overflow-hidden shadow-2xl h-[680px] bg-gradient-to-b from-[#1E293B] to-[#0F172A] border border-slate-700/40">
+          <div class="text-center pt-2 z-10">
+            <span class="text-[11px] tracking-widest uppercase font-bold text-slate-400 mb-1.5 inline-block">05 • Personalization</span>
+            <h2 id="title-5" class="text-xl font-extrabold text-white leading-tight">Tailored Precision</h2>
+            <p id="sub-5" class="text-xs text-slate-300 mt-1.5 font-medium px-2">0–12 decimal places, financial locales & dark mode</p>
+          </div>
+
+          <!-- Phone Bezel holding screenshots/5.png -->
+          <div class="relative w-full max-w-[240px] mx-auto mt-auto translate-y-6">
+          <div class="relative w-full max-w-[240px] mx-auto mt-auto translate-y-6" ondragover="handleDragOver(event)" ondrop="handleDrop(event, 5)">
+            <div class="phone-bezel bg-black overflow-hidden relative aspect-[9/19.5]">
+              <div class="speaker-grille"></div>
+              <div class="punch-hole"></div>
+              <img id="img-5" src="screenshots/5.png" alt="Settings" class="w-full h-full object-cover object-top select-none" crossorigin="anonymous">
+              <div id="empty-5" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-slate-950 text-slate-500 text-xs">
+                <svg class="w-8 h-8 mb-2 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                Click "Choose File" below
+              </div>
+              <img id="img-5" src="screenshots/5.png" alt="Settings" class="w-full h-full object-cover object-top select-none" onerror="handleImgError(5)">
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800 text-xs space-y-2">
+          <div class="flex justify-between items-center text-slate-400 font-medium">
+            <span>Source: <strong class="text-slate-200 font-mono">5.png (Settings)</strong></span>
+            <button onclick="downloadScreenshot(5)" class="text-slate-300 hover:text-white font-bold flex items-center gap-1">
+            <label class="cursor-pointer text-slate-300 hover:text-white font-bold flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+              <span>📷 Choose File</span>
+              <input type="file" accept="image/*" class="hidden" onchange="handleSingleFile(5, this.files[0])">
+            </label>
+            <button onclick="downloadScreenshot(5)" class="text-white hover:text-slate-300 font-bold flex items-center gap-1 bg-slate-800 px-2.5 py-1 rounded-md">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              Download
+            </button>
+          </div>
+          <input type="text" value="Tailored Precision" oninput="updateText(5, 'title', this.value)" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1 text-slate-200 text-xs focus:border-slate-500 focus:outline-none" placeholder="Headline">
+          <input type="text" value="0–12 decimal places, financial locales & dark mode" oninput="updateText(5, 'sub', this.value)" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1 text-slate-400 text-xs focus:border-slate-500 focus:outline-none" placeholder="Subtitle">
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Hidden Export Canvas -->
+    <canvas id="exportCanvas" width="1080" height="1920" class="hidden"></canvas>
+
+    <!-- Google Play Compliance Notice -->
+    <footer class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 text-xs text-slate-400 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div class="space-y-1">
+        <p class="font-bold text-slate-200">Play Store Asset Specifications:</p>
+        <p>• JPEG or 24-bit PNG (no alpha). Minimum dimension: 320px. Maximum dimension: 3840px. Aspect ratio: 16:9 or 9:16.</p>
+        <p>• The generated exports are <strong>1080 × 1920 px (9:16)</strong> high-resolution PNGs, perfectly complying with Google Play Console requirements.</p>
+        <p class="font-bold text-slate-200">Google Play Asset Output:</p>
+        <p>• The generated exports are <strong>1080 × 1920 px (9:16)</strong> high-resolution PNGs.</p>
+        <p>• Colors and typography strictly adhere to Google Play guidelines with high readability and contrast.</p>
+      </div>
+      <div class="text-right">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-500/10 text-teal-300 border border-teal-500/30 font-semibold text-xs">
+          Ready for Direct Upload to Play Console
+          Direct Google Play Store Ready
+        </span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const palettes = {
+      fintech: {
+        bg: [
+          ['#0F2C4D', '#081729'],
+          ['#0D7C72', '#063C37'],
+          ['#4F46E5', '#252077'],
+          ['#D97706', '#78350F'],
+          ['#1E293B', '#0F172A']
+        ],
+        classes: [
+          'bg-gradient-to-b from-[#0F2C4D] to-[#081729] border-blue-800/40',
+          'bg-gradient-to-b from-[#0D7C72] to-[#063C37] border-teal-700/40',
+          'bg-gradient-to-b from-[#4F46E5] to-[#252077] border-indigo-700/40',
+          'bg-gradient-to-b from-[#D97706] to-[#78350F] border-amber-700/40',
+          'bg-gradient-to-b from-[#1E293B] to-[#0F172A] border-slate-700/40'
+        ]
+      },
+      vibrant: {
+        bg: [
+          ['#16A34A', '#14532D'], // Leaf Green (like reference)
+          ['#9333EA', '#581C87'], // Vivid Purple (like reference)
+          ['#EA580C', '#7C2D12'], // Vivid Orange (like reference)
+          ['#0284C7', '#075985'], // Ocean Blue
+          ['#E11D48', '#881337']  // Crimson
+        ],
+        classes: [
+          'bg-gradient-to-b from-[#16A34A] to-[#14532D] border-green-800/40',
+          'bg-gradient-to-b from-[#9333EA] to-[#581C87] border-purple-800/40',
+          'bg-gradient-to-b from-[#EA580C] to-[#7C2D12] border-orange-800/40',
+          'bg-gradient-to-b from-[#0284C7] to-[#075985] border-sky-800/40',
+          'bg-gradient-to-b from-[#E11D48] to-[#881337] border-rose-800/40'
+        ]
+      },
+      dark: {
+        bg: [
+          ['#18181B', '#09090B'],
+          ['#18181B', '#09090B'],
+          ['#18181B', '#09090B'],
+          ['#18181B', '#09090B'],
+          ['#18181B', '#09090B']
+        ],
+        classes: [
+          'bg-gradient-to-b from-[#18181B] to-[#09090B] border-slate-800',
+          'bg-gradient-to-b from-[#18181B] to-[#09090B] border-slate-800',
+          'bg-gradient-to-b from-[#18181B] to-[#09090B] border-slate-800',
+          'bg-gradient-to-b from-[#18181B] to-[#09090B] border-slate-800',
+          'bg-gradient-to-b from-[#18181B] to-[#09090B] border-slate-800'
+        ]
+      }
+    };
+
+    let currentPalette = 'fintech';
+
+    function setPalette(name) {
+      currentPalette = name;
+      ['fintech', 'vibrant', 'dark'].forEach(p => {
+        const btn = document.getElementById('btn-' + p);
+        if (p === name) {
+          btn.className = 'px-3.5 py-2 rounded-lg bg-teal-600 text-white font-bold transition shadow';
+          btn.className = 'px-3 py-1.5 rounded-lg bg-teal-600 text-white font-bold transition shadow';
+        } else {
+          btn.className = 'px-3.5 py-2 rounded-lg text-slate-400 hover:text-white font-medium transition';
+          btn.className = 'px-3 py-1.5 rounded-lg text-slate-400 hover:text-white font-medium transition';
+        }
+      });
+
+      for (let i = 1; i <= 5; i++) {
+        const card = document.getElementById('card-' + i);
+        card.className = 'rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 relative overflow-hidden shadow-2xl h-[680px] ' + palettes[name].classes[i - 1];
+      }
+    }
+
+    function updateText(slide, type, val) {
+      if (type === 'title') {
+        document.getElementById('title-' + slide).innerText = val;
+      } else {
+        document.getElementById('sub-' + slide).innerText = val;
+      }
+    }
+
+    function handleImgError(slideNum) {
+      const img = document.getElementById('img-' + slideNum);
+      const empty = document.getElementById('empty-' + slideNum);
+      img.classList.add('hidden');
+      if (empty) empty.classList.remove('hidden');
+    }
+
+    function setImageSource(slideNum, dataUrl) {
+      const img = document.getElementById('img-' + slideNum);
+      const empty = document.getElementById('empty-' + slideNum);
+      img.src = dataUrl;
+      img.classList.remove('hidden');
+      if (empty) empty.classList.add('hidden');
+    }
+
+    function handleSingleFile(slideNum, file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => setImageSource(slideNum, e.target.result);
+      reader.readAsDataURL(file);
+    }
+
+    function handleBatchFiles(fileList) {
+      if (!fileList || fileList.length === 0) return;
+      const files = Array.from(fileList);
+
+      // Smart matcher for 1.png - 5.png
+      files.forEach(file => {
+        const name = file.name.toLowerCase();
+        let targetIndex = null;
+        if (name.includes('2') || name.includes('basic')) targetIndex = 1;
+        else if (name.includes('3') || name.includes('advanced')) targetIndex = 2;
+        else if (name.includes('1') || name.includes('exam')) targetIndex = 3;
+        else if (name.includes('4') || name.includes('setup') || name.includes('start')) targetIndex = 4;
+        else if (name.includes('5') || name.includes('setting')) targetIndex = 5;
+
+        if (targetIndex) {
+          handleSingleFile(targetIndex, file);
+        }
+      });
+
+      // If generic names, assign by order
+      if (!files.some(f => ['1','2','3','4','5'].some(k => f.name.includes(k)))) {
+        files.slice(0, 5).forEach((file, idx) => {
+          handleSingleFile(idx + 1, file);
+        });
+      }
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+
+    function handleDrop(e, slideNum) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleSingleFile(slideNum, e.dataTransfer.files[0]);
+      }
+    }
+
+    // High-Resolution 1080x1920 Canvas Renderer
+    async function renderToCanvas(slideNum) {
+      const canvas = document.getElementById('exportCanvas');
+      const ctx = canvas.getContext('2d');
+      const w = 1080;
+      const h = 1920;
+
+      // 1. Draw Background Gradient
+      const [colorTop, colorBottom] = palettes[currentPalette].bg[slideNum - 1];
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, colorTop);
+      grad.addColorStop(1, colorBottom);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle background grid / curves
+      // Subtle background grid lines
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+      ctx.lineWidth = 2;
+      for (let y = 0; y < h; y += 80) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+
+      // 2. Text Content
+      const title = document.getElementById('title-' + slideNum).innerText;
+      const sub = document.getElementById('sub-' + slideNum).innerText;
+
+      // Category Tag Pill
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+      roundRect(ctx, w / 2 - 120, 110, 240, 48, 24, true, false);
+      ctx.fillStyle = '#5eead4';
+      ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`0${slideNum} • TVM PRO`, w / 2, 142);
+
+      // Bold Title
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 64px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(title, w / 2, 230);
+
+      // Subtitle
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.font = '500 32px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(sub, w / 2, 288);
+
+      // 3. Realistic Smartphone Mockup Frame
+      const phoneW = 780;
+      const phoneH = 1600;
+      const phoneX = (w - phoneW) / 2;
+      const phoneY = 380; // Bleeds off bottom
+      const phoneY = 380;
+      const radius = 64;
+
+      // Drop Shadow
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+      ctx.shadowBlur = 80;
+      ctx.shadowOffsetY = 40;
+      ctx.fillStyle = '#18181b';
+      roundRect(ctx, phoneX, phoneY, phoneW, phoneH, radius, true, false);
+      ctx.restore();
+
+      // Outer bezel border
+      ctx.strokeStyle = '#27272a';
+      ctx.lineWidth = 14;
+      roundRect(ctx, phoneX, phoneY, phoneW, phoneH, radius, false, true);
+
+      // Clip inner screen area
+      ctx.save();
+      const innerMargin = 12;
+      const screenX = phoneX + innerMargin;
+      const screenY = phoneY + innerMargin;
+      const screenW = phoneW - (innerMargin * 2);
+      const screenH = phoneH - (innerMargin * 2);
+      const innerRadius = radius - 8;
+
+      ctx.beginPath();
+      roundRectPath(ctx, screenX, screenY, screenW, screenH, innerRadius);
+      ctx.clip();
+
+      // Draw real app screenshot inside screen area
+      const img = document.getElementById('img-' + slideNum);
+      if (img.complete && img.naturalHeight !== 0) {
+      if (!img.classList.contains('hidden') && img.complete && img.naturalHeight > 0) {
+        ctx.drawImage(img, screenX, screenY, screenW, screenH);
+      } else {
+        // Fallback placeholder
+        // Fallback dark screen
+        ctx.fillStyle = '#09090b';
+        ctx.fillRect(screenX, screenY, screenW, screenH);
+        ctx.fillStyle = '#71717a';
+        ctx.font = '600 28px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('Select image in web studio', w / 2, phoneY + 500);
+      }
+
+      ctx.restore();
+
+      // Camera Punch-hole
+      ctx.fillStyle = '#09090b';
+      ctx.beginPath();
+      ctx.arc(w / 2, phoneY + 45, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Speaker Grille
+      ctx.fillStyle = '#27272a';
+      roundRect(ctx, w / 2 - 40, phoneY + 16, 80, 6, 3, true, false);
+    }
+
+    function roundRect(ctx, x, y, width, height, radius, fill, stroke) {
+      ctx.beginPath();
+      roundRectPath(ctx, x, y, width, height, radius);
+      if (fill) ctx.fill();
+      if (stroke) ctx.stroke();
+    }
+
+    function roundRectPath(ctx, x, y, width, height, radius) {
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    async function downloadScreenshot(slideNum) {
+      await renderToCanvas(slideNum);
+      const canvas = document.getElementById('exportCanvas');
+      const link = document.createElement('a');
+      link.download = `tvm_play_store_0${slideNum}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    async function downloadAllScreenshots() {
+      for (let i = 1; i <= 5; i++) {
+        await downloadScreenshot(i);
+        await new Promise(r => setTimeout(r, 400));
+        await new Promise(r => setTimeout(r, 450));
+      }
+    }
+  </script>
+</body>
+</html>

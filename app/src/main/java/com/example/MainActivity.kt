@@ -100,7 +100,14 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        viewModel.onActivityResumed()
+        viewModel.onActivityResumed(this)
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) {
+            viewModel.onWindowFocusGained(this)
+        }
     }
 
     override fun onPause() {
@@ -303,6 +310,26 @@ fun TvmProRoot(viewModel: MainViewModel) {
                                         fontWeight = FontWeight.Bold,
                                         modifier = Modifier.testTag("exam_countdown_timer")
                                     )
+                                    if (protectionState == VerifiedProtectionState.APP_ONLY_RESTRICTED && activity != null) {
+                                        TextButton(
+                                            onClick = { viewModel.rePinExam(activity) },
+                                            shape = RoundedCornerShape(8.dp),
+                                            colors = ButtonDefaults.textButtonColors(
+                                                containerColor = Color.White,
+                                                contentColor = MaterialTheme.colorScheme.error
+                                            ),
+                                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp),
+                                            modifier = Modifier
+                                                .height(32.dp)
+                                                .testTag("repin_exam_button")
+                                        ) {
+                                            Text(
+                                                text = "Re-Pin App",
+                                                style = MaterialTheme.typography.labelSmall,
+                                                fontWeight = FontWeight.Bold
+                                            )
+                                        }
+                                    }
                                     TextButton(
                                         onClick = { showEndExamDialog = true },
                                         shape = RoundedCornerShape(8.dp),

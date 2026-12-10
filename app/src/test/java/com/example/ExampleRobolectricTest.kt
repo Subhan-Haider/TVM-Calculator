@@ -357,7 +357,7 @@ class ExampleRobolectricTest {
         composeRule.onNodeWithTag("action_save").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("action_history").performScrollTo().assertIsDisplayed()
 
-        // Solve a simple TVM problem so a record is persisted in Room
+        // Solve a simple TVM Calculatorblem so a record is persisted in Room
         composeRule.onNodeWithTag("input_pv").performScrollTo().performTextInput("10000")
         composeRule.onNodeWithTag("sign_pv").performClick()
         composeRule.onNodeWithTag("input_pmt").performScrollTo().performTextInput("0")

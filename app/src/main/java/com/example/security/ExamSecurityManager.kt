@@ -81,13 +81,10 @@ class ExamSecurityManager(private val context: Context) {
         return runCatching {
             val dpm = devicePolicyManager
             val admin = TvmDeviceAdminReceiver.componentName(context)
-            if (requestedMode == ExamProtectionMode.SCHOOL_LOCK_TASK &&
-                dpm != null &&
-                dpm.isDeviceOwnerApp(context.packageName)
-            ) {
+            if (dpm != null && (dpm.isDeviceOwnerApp(context.packageName) || dpm.isLockTaskPermitted(context.packageName))) {
                 dpm.setLockTaskPackages(admin, arrayOf(context.packageName))
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                    // Disable Home, Recents, Notifications, and Keyguard overlays while keeping Power/Global Actions safe
+                    // Disable Home, Recents, Notifications, and Keyguard overlays for total gesture blocking
                     dpm.setLockTaskFeatures(admin, DevicePolicyManager.LOCK_TASK_FEATURE_NONE)
                 }
             }
